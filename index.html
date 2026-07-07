@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Validade de Alvarás</title>
+    <!-- Tailwind CSS para Design Moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-slate-800 text-white flex flex-col hidden md:flex">
+            <div class="p-5 text-xl font-bold tracking-wider border-b border-slate-700 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-emerald-400"></i> AlvaraControl
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 bg-slate-700 rounded-lg text-white font-medium">
+                    <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition">
+                    <i class="fa-solid fa-file-invoice w-5"></i> Alvarás
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition">
+                    <i class="fa-solid fa-paper-plane w-5"></i> Histórico de Envios
+                </a>
+            </nav>
+            <div class="p-4 border-t border-slate-700 text-xs text-slate-400 text-center">
+                v1.1.0 &copy; 2026
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="flex-1 flex flex-col overflow-y-auto">
+            
+            <!-- HEADER -->
+            <header class="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
+                <h1 class="text-xl font-semibold text-gray-800">Painel de Validades</h1>
+                <button onclick="toggleModal(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 shadow font-medium transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Upload Inteligente
+                </button>
+            </header>
+
+            <!-- CONTEÚDO DO DASHBOARD -->
+            <div class="p-6 space-y-6">
+                
+                <!-- CARDS DE MÉTRICAS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium uppercase">Total Monitorado</p>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-1">2</h3>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center text-xl"><i class="fa-solid fa-folder-open"></i></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium uppercase">Regulares</p>
+                            <h3 class="text-2xl font-bold text-emerald-600 mt-1">1</h3>
+                        </div>
+                        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium uppercase">Em Alerta</p>
+                            <h3 class="text-2xl font-bold text-amber-500 mt-1">1</h3>
+                        </div>
+                        <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-lg flex items-center justify-center text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500 font-medium uppercase">Vencidos</p>
+                            <h3 class="text-2xl font-bold text-rose-600 mt-1">0</h3>
+                        </div>
+                        <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-lg flex items-center justify-center text-xl"><i class="fa-solid fa-circle-xmark"></i></div>
+                    </div>
+                </div>
+
+                <!-- TABELA DE ALVARÁS -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <h3 class="text-lg font-semibold text-gray-800">Controle Documental e Disparos</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 text-gray-600 text-xs uppercase font-semibold border-b border-gray-200">
+                                    <th class="px-6 py-3">Empresa / CNPJ</th>
+                                    <th class="px-6 py-3">Tipo de Alvará</th>
+                                    <th class="px-6 py-3">Vencimento</th>
+                                    <th class="px-6 py-3">Status</th>
+                                    <th class="px-6 py-3 text-center">Disparar Alerta Manual</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200 text-sm text-gray-700">
+                                <!-- Linha 1 -->
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-6 py-4">
+                                        <div class="font-semibold text-gray-900">Restaurante Sabor Real</div>
+                                        <div class="text-xs text-gray-500">24.891.223/0001-44</div>
+                                    </td>
+                                    <td class="px-6 py-4 font-medium">Vigilância Sanitária</td>
+                                    <td class="px-6 py-4">15/12/2026</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">Regular</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center space-x-3">
+                                        <button onclick="simularEnvio('WhatsApp', 'Restaurante Sabor Real')" class="text-emerald-600 hover:text-emerald-800 font-medium inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200 transition">
+                                            <i class="fa-brands fa-whatsapp text-lg"></i> Whats
+                                        </button>
+                                        <button onclick="simularEnvio('E-mail', 'Restaurante Sabor Real')" class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center gap-1 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200 transition">
+                                            <i class="fa-solid fa-envelope"></i> E-mail
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Linha 2 -->
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-6 py-4">
+                                        <div class="font-semibold text-gray-900">Logística Avançada SP</div>
+                                        <div class="text-xs text-gray-500">11.023.455/0002-88</div>
+                                    </td>
+                                    <td class="px-6 py-4 font-medium">Corpo de Bombeiros (AVCB)</td>
+                                    <td class="px-6 py-4 text-amber-600 font-medium">12/08/2026</td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Em Alerta</span>
+                                    </td>
+                                    <td class="px-6 py-4 text-center space-x-3">
+                                        <button onclick="simularEnvio('WhatsApp', 'Logística Avançada SP')" class="text-emerald-600 hover:text-emerald-800 font-medium inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200 transition">
+                                            <i class="fa-brands fa-whatsapp text-lg"></i> Whats
+                                        </button>
+                                        <button onclick="simularEnvio('E-mail', 'Logística Avançada SP')" class="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center gap-1 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200 transition">
+                                            <i class="fa-solid fa-envelope"></i> E-mail
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL DE CADASTRO COM OCR/IA INTELIGENTE -->
+    <div id="modal-alvara" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-xl overflow-hidden">
+            <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-800"><i class="fa-solid fa-robot text-emerald-600 mr-1"></i> Cadastro Inteligente via Documento</h3>
+                <button onclick="toggleModal(false)" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <!-- ZONA DE ARRASTAR ARQUIVO (DROPZONE) -->
+                <div id="dropzone" class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center bg-gray-50 hover:bg-gray-100 transition cursor-pointer relative">
+                    <input type="file" id="file-input" class="absolute inset-0 opacity-0 cursor-pointer" onchange="processarDocumentoSimulado()">
+                    <div id="dropzone-prompt">
+                        <i class="fa-solid fa-cloud-arrow-up text-4xl text-gray-400 mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700">Arrastar e soltar o Alvará (PDF ou Imagem)</p>
+                        <p class="text-xs text-gray-400 mt-1">O sistema lerá os dados automaticamente</p>
+                    </div>
+                    <!-- Loader de IA oculto por padrão -->
+                    <div id="dropzone-loader" class="hidden py-2">
+                        <i class="fa-solid fa-circle-notch class fa-spin text-3xl text-emerald-600 mb-2"></i>
+                        <p class="text-sm font-semibold text-emerald-700">Inteligência Artificial analisando documento...</p>
+                        <p class="text-xs text-gray-500">Mapeando CNPJ, Razão Social e Prazos.</p>
+                    </div>
+                </div>
+
+                <!-- FORMULÁRIO DE VALIDAÇÃO DOS DADOS -->
+                <form class="space-y-4 pt-4 border-t">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400"><i class="fa-solid fa-list-check"></i> Confirmação dos Dados Extraídos</h4>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Razão Social / Empresa</label>
+                        <input type="text" id="form-empresa" placeholder="Aguardando documento..." required class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm transition bg-gray-50">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">CNPJ</label>
+                            <input type="text" id="form-cnpj" placeholder="Aguardando..." class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-gray-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Tipo detectado</label>
+                            <select id="form-tipo" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-white">
+                                <option>Funcionamento</option>
+                                <option selected>Corpo de Bombeiros</option>
+                                <option>Vigilância Sanitária</option>
+                                <option>Ambiental</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Data de Emissão</label>
+                            <input type="date" id="form-emissao" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm bg-gray-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Data de Vencimento</label>
+                            <input type="date" id="form-vencimento" required class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm border-amber-300 bg-gray-50">
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t flex justify-end gap-2">
+                        <button type="button" onclick="toggleModal(false)" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 text-sm font-medium transition">Cancelar</button>
+                        <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 text-sm font-medium transition flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> Salvar no Banco
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICAÇÕES TOAST SIMULADAS -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-20 opacity-0 transition duration-300 z-50">
+        <span id="toast-icon"></span>
+        <span id="toast-message" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- LÓGICA EM JAVASCRIPT EM TEMPO REAL -->
+    <script>
+        function toggleModal(open) {
+            const modal = document.getElementById('modal-alvara');
+            if (open) {
+                modal.classList.remove('hidden');
+                limparFormulario();
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Simulação do Motor de IA lendo o documento
+        function processarDocumentoSimulado() {
+            const prompt = document.getElementById('dropzone-prompt');
+            const loader = document.getElementById('dropzone-loader');
+            
+            prompt.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            // Simula delay de processamento de IA (2 segundos)
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                prompt.classList.remove('hidden');
+
+                // Preenche os inputs dinamicamente fingindo que leu o PDF
+                document.getElementById('form-empresa').value = "Posto Combustível Sol Nascente Ltda";
+                document.getElementById('form-cnpj').value = "55.192.404/0001-12";
+                document.getElementById('form-emissao').value = "2025-05-10";
+                document.getElementById('form-vencimento').value = "2027-05-10";
+                document.getElementById('form-tipo').value = "Corpo de Bombeiros";
+
+                // Destaca os campos que ganharam dados da IA
+                ['form-empresa', 'form-cnpj', 'form-emissao', 'form-vencimento'].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.classList.remove('bg-gray-50');
+                    el.classList.add('bg-emerald-50', 'border-emerald-400');
+                });
+
+                mostrarToast('<i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i>', 'Dados extraídos com sucesso via OCR/IA!');
+            }, 2000);
+        }
+
+        function limparFormulario() {
+            ['form-empresa', 'form-cnpj', 'form-emissao', 'form-vencimento'].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = '';
+                el.classList.remove('bg-emerald-50', 'border-emerald-400');
+                el.classList.add('bg-gray-50');
+            });
+            document.getElementById('file-input').value = '';
+        }
+
+        // Simulação de Disparo de Mensagens (WhatsApp e E-mail)
+        function simularEnvio(tipo, empresa) {
+            let icon = '';
+            let msg = '';
+            
+            if(tipo === 'WhatsApp') {
+                icon = '<i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>';
+                msg = `Notificação enviada para o WhatsApp do responsável de: *${empresa}*`;
+            } else {
+                icon = '<i class="fa-solid fa-envelope text-blue-400"></i>';
+                msg = `E-mail de alerta de vencimento disparado para o cliente: ${empresa}`;
+            }
+
+            mostrarToast(icon, msg);
+        }
+
+        function mostrarToast(icon, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').innerHTML = icon;
+            document.getElementById('toast-message').innerText = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
